@@ -1,0 +1,6 @@
+{
+  "name": "نُخبة الصالون — أجهزة الحلاقة وتصفيف الشعر",
+  "description": "متجر متخصص في بيع ماكينات الحلاقة الاحترافية، الاستشوارات الأيونية، ومكاوي الشعر السيراميك والتيتانيوم للصالونات والاستخدام المنزلي.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

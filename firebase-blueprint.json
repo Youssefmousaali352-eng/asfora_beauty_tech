@@ -1,0 +1,233 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "Grooming or hair styling appliance sold by Asfora beauty tech.",
+      "type": "object",
+      "properties": {
+        "sku": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 32,
+          "description": "Unique model SKU code"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160,
+          "description": "Display title of the product"
+        },
+        "brand": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Manufacturer or brand line"
+        },
+        "category": {
+          "type": "string",
+          "enum": ["clippers", "dryers", "irons"],
+          "description": "Product category slug"
+        },
+        "categoryLabel": {
+          "type": "string",
+          "enum": ["مكن حلاقة", "استشوارات", "مكاوي شعر"],
+          "description": "Arabic category label"
+        },
+        "price": {
+          "type": "number",
+          "description": "Selling price in EGP"
+        },
+        "oldPrice": {
+          "type": "number",
+          "description": "Optional original price before discount"
+        },
+        "stockStatus": {
+          "type": "string",
+          "enum": ["متوفر في المخزون", "كمية محدودة"],
+          "description": "Inventory availability label"
+        },
+        "warrantyMonths": {
+          "type": "number",
+          "description": "Warranty period in months"
+        },
+        "highlight": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 240,
+          "description": "Single-line summary highlight"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 2000,
+          "description": "Detailed product description"
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 350000,
+          "description": "Product image path or compressed data URL"
+        },
+        "isSvgIllustration": {
+          "type": "boolean",
+          "description": "Whether the product uses built-in vector illustration"
+        },
+        "popularityScore": {
+          "type": "number",
+          "description": "Sorting rank"
+        },
+        "variants": {
+          "type": "array",
+          "description": "Available purchase variants"
+        },
+        "specs": {
+          "type": "array",
+          "description": "Technical specifications list"
+        },
+        "boxContents": {
+          "type": "array",
+          "description": "Items included in the box"
+        },
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "UID of the admin who created the product"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp"
+        }
+      },
+      "required": [
+        "sku",
+        "name",
+        "brand",
+        "category",
+        "categoryLabel",
+        "price",
+        "stockStatus",
+        "warrantyMonths",
+        "highlight",
+        "description",
+        "popularityScore",
+        "variants",
+        "specs",
+        "boxContents",
+        "ownerUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer order submitted from the cart checkout form (contains PII).",
+      "type": "object",
+      "properties": {
+        "orderNumber": {
+          "type": "string",
+          "pattern": "^NS-[0-9]{4,6}$",
+          "minLength": 6,
+          "maxLength": 12,
+          "description": "Formatted order reference number"
+        },
+        "customerName": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120,
+          "description": "Customer full name"
+        },
+        "phone": {
+          "type": "string",
+          "pattern": "^01[0125][0-9]{8}$",
+          "minLength": 11,
+          "maxLength": 11,
+          "description": "Egyptian mobile number"
+        },
+        "governorate": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60,
+          "description": "Delivery governorate"
+        },
+        "address": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 400,
+          "description": "Street delivery address"
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 300,
+          "description": "Optional delivery notes"
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["cod", "instapay", "vodafone_cash", "wallet"],
+          "description": "Payment method"
+        },
+        "items": {
+          "type": "array",
+          "description": "Ordered line items"
+        },
+        "subtotal": {
+          "type": "number",
+          "description": "Subtotal before shipping"
+        },
+        "shipping": {
+          "type": "number",
+          "description": "Shipping fee"
+        },
+        "total": {
+          "type": "number",
+          "description": "Total amount due"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["new", "confirmed", "shipped", "completed", "cancelled"],
+          "description": "Order fulfillment status"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server submission timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp"
+        }
+      },
+      "required": [
+        "orderNumber",
+        "customerName",
+        "phone",
+        "governorate",
+        "address",
+        "paymentMethod",
+        "items",
+        "subtotal",
+        "shipping",
+        "total",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Publicly readable catalog of hair clippers, dryers, and flat irons; writable only by the store owner."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer orders containing PII; customers can create new orders, only the store owner can read or update order status."
+    }
+  }
+}
